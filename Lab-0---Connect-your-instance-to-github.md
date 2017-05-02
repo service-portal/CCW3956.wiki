@@ -23,4 +23,4 @@ Leave user name and password blank
 
 ![Load Application](https://servicenow.app.box.com/file/166087251693)
 
-At any time you can switch to a branch by opening the Source Control menu and selecting **Switch Branch**.Switching branches will reset your local changes and automatically apply the changes from the branch to your instance.
+At any time you can switch to a branch by opening the Source Control menu and selecting **Switch Branch**. Switching branches will reset your local changes and automatically apply the changes from the branch to your instance.
