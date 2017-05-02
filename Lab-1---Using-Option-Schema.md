@@ -65,7 +65,6 @@ Optional: Open the properties menu and check **Enable Preview** With preview ena
 
 5. Click [ + ] again add a final option:
 
-
     Label: **Card Fields**
 
     Name: **fields**
@@ -172,3 +171,60 @@ Add this to the HTML Template
 4. Under the widgets toolbox, find the widget Card List Simple and drag it to the left column.
 ![Drag and drop the widget](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-28%20at%207.38.02%20AM.png)
 
+# Configure the widget using instance options
+
+1. Hover over the widget and click the edit pencil
+2. Enter the following values and click **Save**
+
+    Title: **Active Incidents**
+
+    Table: **incident**(all lower case, this is the table name not the label)
+
+    Filter: **active=true**
+
+    Card Fields: **assigned_to,impact,incident_state,priority** (all lower case, no spaces)
+
+3. You should see the following in the widget designer:
+![Widget designer](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-28%20at%2011.11.35%20AM.png)
+
+### This is a breakdown of everything that happened behind the scenes:
+![breadcrum](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-28%20at%201.25.58%20PM.png)
+
+When you added the 2 column layout using the designer it created 3 records:
+
+     sp_row (1 record) 
+         A reference to the sp_container
+
+     sp_column (2 records) 
+         Left column with Size - md: 3 and a reference to sp_row 
+         Right column with Size - md: 9 and a reference to sp_row
+
+When you dropped the card list widget into the left column it created 1 record:
+
+     **sp_instance** 
+          A reference between the left column and the Card List Simple Widget
+
+**Side note:** You can visualize this data tree map using the page editor:
+        [instance]/sp_config?id=page_edit&p=playground_home
+
+When you edited the instance options for the card list it wrote the following JSON object into the sp_instance.widget_parameters field:
+```json
+{
+	"title": {
+		"value": "Active Incidents",
+		"displayValue": "Active Incidents"
+	},
+	"table": {
+		"value": "incident",
+		"displayValue": "incident"
+	},
+	"filter": {
+		"value": "active=true",
+		"displayValue": "active=true"
+	},
+	"fields": {
+		"value": "assigned_to,impact,incident_state,priority",
+		"displayValue": "assigned_to,impact,incident_state,priority"
+	}
+}
+```
