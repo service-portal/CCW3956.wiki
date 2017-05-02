@@ -16,12 +16,12 @@ For more field types, or if your widget options require ui-policy or client scri
 **Create a card list widget**
 
 1. From Studio, Click **Create Application File** and type Widget in the filter. Select Widget and click Create.
-![Create new](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-05-02%20at%209.46.31%20AM.png)
+![Create new](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-02%20at%209.46.31%20AM.png)
 
 2. Create a new widget with the following values:
  Name: CardListSimple
  ID : card_list_simple
-![Add a widget](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-26%20at%208.35.42%20PM.png)
+![Add a widget](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-26%20at%208.35.42%20PM.png)
 
 3. Click Submit
 
@@ -31,7 +31,7 @@ Optional: Open the properties menu and check **Enable Preview** With preview ena
 
 1. Select **Edit option schema** from the widget properties menu.
 
-![Edit Option Schema](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-26%20at%208.41.48%20PM.png)
+![Edit Option Schema](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-26%20at%208.41.48%20PM.png)
 
 2. Click the [ + ] button and add the following values:
 
@@ -162,14 +162,14 @@ Add this to the HTML Template
 1. Open the designer by opening a new tab and going to [instance]/$spd.do
 2. Type in the filter to find the page called Playground. Open the page Playground home
 
-![Selectexistig page](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-28%20at%207.32.12%20AM.png)
+![Selectexistig page](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-28%20at%207.32.12%20AM.png)
 
 3. Click on the [ + ] button to add a predefined layout of [ 3 | 9 ]
 
-![select layout](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-28%20at%207.34.49%20AM.png)
+![select layout](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-28%20at%207.34.49%20AM.png)
 
 4. Under the widgets toolbox, find the widget Card List Simple and drag it to the left column.
-![Drag and drop the widget](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-28%20at%207.38.02%20AM.png)
+![Drag and drop the widget](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-28%20at%207.38.02%20AM.png)
 
 # Configure the widget using instance options
 
@@ -185,10 +185,10 @@ Add this to the HTML Template
     Card Fields: **assigned_to,impact,incident_state,priority** (all lower case, no spaces)
 
 3. You should see the following in the widget designer:
-![Widget designer](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-28%20at%2011.11.35%20AM.png)
+![Widget designer](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-28%20at%2011.11.35%20AM.png)
 
 ### This is a breakdown of everything that happened behind the scenes:
-![breadcrum](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-28%20at%201.25.58%20PM.png)
+![breadcrum](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-28%20at%201.25.58%20PM.png)
 
 When you added the 2 column layout using the designer it created 3 records:
 
@@ -233,7 +233,7 @@ When you edited the instance options for the card list it wrote the following JS
 At this point, if you are behind or want to get your instance up to parity with the lab guide you can check out the branch lab_1_complete using STUDIO. 
 ### This is optional and you will lose all of your local changes.
 1. To check out that branch, open STUDIO and click on the Source Control menu.
-![Switch branch](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-28%20at%201.35.53%20PM.png)
+![Switch branch](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-28%20at%201.35.53%20PM.png)
 
 2. Select lab_1_complete from the list and click Switch Branch.
-![Switch branch lab 1 ](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-28%20at%201.38.59%20PM.png)
+![Switch branch lab 1 ](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-28%20at%201.38.59%20PM.png)
