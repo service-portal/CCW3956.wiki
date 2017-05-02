@@ -59,8 +59,9 @@ if (!isConfigured()) {
 # Try it out
 1. Open the designer in a new tab [instance]/$spd.do 
 2. Edit the Incident Workspace page 
-
+![Delete widget](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-01%20at%2011.39.57%20AM.png)
 
 3. Delete the Card List widget from the left column by clicking on the delete button when hovering over the widget. When it asks you to confirm, click **Yes**
 4. Drag a new instance of the Card List widget from the widget list to the left column again.
 5. Now you will see a much better example of the card list before it’s even configured: 
+![New card](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-01%20at%2011.59.40%20AM.png)
