@@ -6,4 +6,16 @@ This guide contains exercises that will teach you best practices for developing 
 
 1. Using option schema
 
-..
+1.5 Using SP Instance
+
+2. Handling the empty State
+
+3. Embedded widgets and directives
+
+4. Sharing data and events
+
+5. Rest APIs & Server Script
+
+6. Localize & consider WCAG
+
+7. UI best practices
