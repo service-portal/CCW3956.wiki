@@ -136,6 +136,7 @@ Add this to the SCSS
        }
  }
 ```
+
 Add this to the HTML Template
 ```html
 <div>
@@ -155,7 +156,19 @@ Add this to the HTML Template
     </div>
   </div>
 </div>
-
 ```
+**Save the widget**
+# Add the card list to a page using the Service Portal designer
 
+1. Open the designer by opening a new tab and going to [instance]/$spd.do
+2. Type in the filter to find the page called Playground. Open the page Playground home
+
+![Selectexistig page](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-28%20at%207.32.12%20AM.png)
+
+3. Click on the [ + ] button to add a predefined layout of [ 3 | 9 ]
+
+![select layout](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-28%20at%207.34.49%20AM.png)
+
+4. Under the widgets toolbox, find the widget Card List Simple and drag it to the left column.
+![Drag and drop the widget](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-28%20at%207.38.02%20AM.png)
 
