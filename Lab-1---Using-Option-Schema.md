@@ -84,23 +84,24 @@ You can refer to any option value in your widget client script or server script 
 
 Add this to the widget Server Script
 
-`(function() {`
-   `if (options.table) {`
-
-       `data.rows = [];`
-       `var gr = new GlideRecord(options.table);`
-       `gr.addEncodedQuery(options.filter);`
-       `gr.setLimit(25);`
-       `gr.query();`
-       `if (!data.primaryField) {`
-            `data.primaryField = gr.getDisplayName();`
-       `}`
-       `var fields = "sys_id," + data.primaryField + "," + options.fields;`
-       `data.fields = $sp.getFieldsObject(gr, fields);`
-       `while(gr.next()) {`
-             `var row = {};`
-             `$sp.getRecordDisplayValues(row, gr, fields);`
-             `data.rows.push(row);`
-       `}`
-   `}`
-`})();`
+```javascript
+(function() {
+   if (options.table) {
+       data.rows = [];
+       var gr = new GlideRecord(options.table);
+       gr.addEncodedQuery(options.filter);
+       gr.setLimit(25);
+       gr.query();
+       if (!data.primaryField) {
+            data.primaryField = gr.getDisplayName();
+       }
+       var fields = "sys_id," + data.primaryField + "," + options.fields;
+       data.fields = $sp.getFieldsObject(gr, fields);
+       while(gr.next()) {
+             var row = {};
+             $sp.getRecordDisplayValues(row, gr, fields);
+             data.rows.push(row);
+       }
+   }
+})();
+```
