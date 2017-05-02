@@ -4,7 +4,7 @@ This guide contains exercises that will teach you best practices for developing 
 
 0. [Connect your instance to github](Lab-0---Connect-your-instance-to-github)
 
-1. Using option schema
+1. [Using option schema](Lab-1---Using-Option-Schema)
 
 1.5 Using SP Instance
 
