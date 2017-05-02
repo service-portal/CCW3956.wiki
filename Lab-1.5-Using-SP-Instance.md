@@ -63,13 +63,179 @@ To give a fair comparison, we will create a similar widget. But when you configu
 1. Using STUDIO click on the table **Card List Instance**
 (If you don’t see a place to add a new column, close the tab and open the Card List Instance table again)
 
-2. Add a new column
-
-        Type: **Reference**
-        Column Label: **View** 
-        Column Name: **view** 
-        Reference: **UI View** (sys_ui_view) 
-        Display: **checked**
+2. Add a new column   
+Type: **Reference**   
+Column Label: **View**   
+Column Name: **view**   
+Reference: **UI View** (sys_ui_view)    
+Display: **checked**   
 
 3. Right click the header and select **Save**.
-4. Near the bottom of the form, under Related Links, click **Advanced view**
+4. Near the bottom of the form, under Related Links, click **Advanced view**   
+5. In the section Reference Specification. Set the following values:
+
+Use reference qualifier: Advanced Reference qual: javascript:"sys_idIN" + new x_snc_reusable_wid.ListViewHelper().getViewsForList(current.table)   
+6. Click **Update**.
+
+# Clone Card list widget
+1. Using STUDIO click on the widget Card List Simple
+2. Open the widget properties menu and select **Clone** **“Card List Simple”**.
+
+![Clone](2. Open the widget properties menu and select Clone “Card List Simple”.)
+
+3. Name the new widget: **Card List**
+4. Click **Submit**.
+
+# Edit Card List widget in the platform
+The widget editor doesn’t currently offer a way to do this step. Open the new Card List widget using the platform by using the widget properties menu and selecting **Open in platform**.
+
+1. Ensure the widget name is “Card List”   
+If not you must go to [instance]/sp_widget_list.do and select the **Card List** widget
+
+2. Change the field Data Table: **Card List Instance**
+
+![Card list instance](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-30%20at%207.53.09%20AM.png)
+
+3. Set Fields: Title, Table, View, Filter, Display Field
+4. Set the Option Schema to:   
+```json
+[{"hint":"A field that contains a value 1 -4 to indicate priority.",
+"name":"priority_field",
+"default_value":"priority",
+"label":"Priority Field",
+"type":"string"}]
+```
+5.Set the HTML Template to:   
+```html
+<div>
+  <div class="panel panel-default">
+    <div class="panel-heading">
+      <span class="h3 panel-title">{{::c.options.title}}</span>
+    </div>
+    <div class="panel-body">
+      <div class="list-group" ng-repeat="row in c.data.rows track by row.sys_id">
+        <a href="javascript:void(0)" class="list-group-item" ng-style="::c.getPriority(row)">
+          <div class="small">{{::c.getPrimaryField(row)}}</div>
+          <div class="h4 list-group-item-heading">{{::row[c.options.display_field]}}</div>
+          <dl class="fields">
+            <span ng-repeat="f in c.cardFields"><dt>{{c.data.fields[f].label}}</dt><dd>{{row[f]}}</dd></span>
+          </dl>
+        </a>
+      </div>
+    </div>
+  </div>
+</div> 
+```
+6. Set Server script to:
+```javascript
+(function() {
+	/* populate the 'data' object */
+	/* e.g., data.table = $sp.getValue('table'); */
+
+	if (options.table) {
+		data.cardFields = $sp.getListColumns(options.table, options.view_dv);
+		data.rows = [];
+		var gr = new GlideRecord(options.table);
+                gr.addEncodedQuery(options.filter);
+		gr.setLimit(25);
+		gr.query();
+		if (!data.primaryField) {
+				data.primaryField = gr.getDisplayName();
+			}
+		var fields = "sys_id," + data.primaryField + "," + data.cardFields;
+		data.fields = $sp.getFieldsObject(gr, fields);
+		while(gr.next()) {
+			var row = {};
+			$sp.getRecordDisplayValues(row, gr, fields);
+			data.rows.push(row);
+		}
+	}
+})();
+
+```
+7. Set the Client Controller to:
+```javascript
+function() {
+	/* widget controller */
+	var c = this;
+	if (c.data && c.data.cardFields) {
+		c.cardFields = getCardFields(c.data.cardFields, c.data.primaryField);
+	}
+	
+	c.getPrimaryField = function getPrimaryField(row) {
+		return row[c.data.primaryField];
+	};
+	
+	function getCardFields(allFields, primaryField) {
+		var cardFields = [];
+		allFields = allFields.split(",");
+		var exclude = [primaryField, c.options.display_field, c.options.priority_field];
+		for (var i = allFields.length-1; i>= 0; i--){
+			if (exclude.indexOf(allFields[i]) == -1) {
+				cardFields.push(allFields[i]);
+			}
+		}
+		return cardFields;
+	}
+	
+	c.getPriority = function(row) {
+		if (typeof row[c.options.priority_field] == "undefined") {
+			return;
+		}
+		var p = row[c.options.priority_field];
+		var color;
+		if (p.indexOf('4') > -1) {
+			color = 'green';
+		} else if (p.indexOf('3') > -1) {
+			color = 'yellow';
+		} else if (p.indexOf('2') > -1) {
+			color = 'orange';
+		} else if (p.indexOf('1') > -1) {
+			color = 'red';
+                }
+		if (color) {
+			return {'border-left': '3px solid ' + color};
+		}
+	}
+}
+```
+8. Click **Update**
+
+The primary difference with this widget is that when you drag it onto your page from the designer it will create the instance record in the table *card_list_instance. Editing records in that table will apply the reference qualifier on the view field and make it super simple to define a view that can be shared across different card lists on the platform.
+
+# Configure the card_list_instance form
+
+1. In a new tab go to [instance]/x_snc_reusable_wid_card_list_instance.do
+
+2. Right click on the form header. Choose **Configure** -> **Form Layout**.
+
+3. Choose the Section “**Table, Filter & Fields**”.
+
+4. Move the field **View** between **Table** and **Filter**.
+![Add view to form](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-30%20at%201.18.33%20PM.png)
+
+5. Click **Save**.
+
+# Add the new card list to a page
+
+1. Using STUDIO click Create Application File.
+
+2. Select Service Portal -> Service Portal Page. Click Create.
+
+3. For page name and ID use the following values:   
+Page title: Incident Workspace Page ID: iw
+
+4. Add the same [ 3 | 9 ] column layout to the default container.
+
+5. Drag the widget Card List to the left column.
+
+6. Click on the edit icon and set the following instance options:
+
+Title: **Active Incidents**   
+Table: **Incident**    
+View: **Mobile**    
+Filter: **active=true**   
+Display field: **Short Description**   
+Priority Field: [**use default**]   
+
+7. Click **Save**.
