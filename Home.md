@@ -6,7 +6,7 @@ This guide contains exercises that will teach you best practices for developing 
 
 1. [Using option schema](Lab-1---Using-Option-Schema)
 
-    1.5 Using SP Instance
+    1.5 [Using SP Instance](Lab-1.5-Using-SP-Instance)
 
 2. Handling the empty State
 
