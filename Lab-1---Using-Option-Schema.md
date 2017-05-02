@@ -45,24 +45,33 @@ Hint: **The title for the card list**
 
 3. Click [ + ] again add another option:
 
-Label: **Table**
+Label: **Table*
+
 Name: **table**
+
 Type: **string**
+
 Hint: **The table to query**
 
 4. Click [ + ] again add another option:
 
 Label: **Filter**
+
 Name: **filter**
+
 Type: **string**
+
 Hint: **The filter query string**
 
 5. Click [ + ] again add a final option:
 
 
 Label: **Card Fields**
+
 Name: **fields**
+
 Type: **string**
+
 Hint: **Comma separated list of field names to include on the cards**
 
 6. Click **Save**
@@ -75,3 +84,44 @@ You can refer to any option value in your widget client script or server script 
 
 Add this to the widget Server Script
 
+`(function() {
+
+/* populate the 'data' object */
+
+/* e.g., data.table = $sp.getValue('table'); */
+
+if (options.table) {
+
+data.rows = [];
+
+var gr = new GlideRecord(options.table);
+
+gr.addEncodedQuery(options.filter);
+
+gr.setLimit(25);
+
+gr.query();
+
+if (!data.primaryField) {
+
+data.primaryField = gr.getDisplayName();
+
+}
+
+var fields = "sys_id," + data.primaryField + "," + options.fields;
+
+data.fields = $sp.getFieldsObject(gr, fields);
+
+while(gr.next()) {
+
+var row = {};
+
+$sp.getRecordDisplayValues(row, gr, fields);
+
+data.rows.push(row);
+
+}
+
+}
+
+})();`
