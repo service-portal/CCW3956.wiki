@@ -3,13 +3,13 @@
 Widgets like the card list are rarely useful with such basic configuration. A list (whether cards or tables) usually has many requirements depending on the kind of data you want to show. For instance, it can be tedious and arcane to type in a list of fields to show on each card. What if your widget has options that only apply under certain circumstances? In this section, you will learn how to create an sp_instance extension table that allows for more types of options and configurability of your widgets. 
 To give a fair comparison, we will create a similar widget. But when you configure this widget you will be able to pick a pre-built view for the list of fields on your cards. If you already have a VTB card layout, you could just re-use it like this:
 
-![VTB view](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-30%20at%206.56.24%20AM.png)
+![VTB view](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-30%20at%206.56.24%20AM.png)
 
 
 # Create a table that extends sp_instance_table
 1. Using STUDIO click Create Application File.
 
-![create application file](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-05-02%20at%209.46.31%20AM.png)
+![create application file](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-02%20at%209.46.31%20AM.png)
 
 2. Select: **Data Model**- > **Table**. Click **Create**.
 3. Create the table with the following values:
@@ -24,7 +24,7 @@ To give a fair comparison, we will create a similar widget. But when you configu
 # Create a script include to help build a reference qualifier
 1. Using STUDIO click Create Application File.
 
-![create application file](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-05-02%20at%209.46.31%20AM.png)
+![create application file](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-02%20at%209.46.31%20AM.png)
 
 2. Select: **Server Development** -> Script Include. Click **Create**.
 
@@ -94,7 +94,7 @@ If not you must go to [instance]/sp_widget_list.do and select the **Card List** 
 
 2. Change the field Data Table: **Card List Instance**
 
-![Card list instance](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-30%20at%207.53.09%20AM.png)
+![Card list instance](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-30%20at%207.53.09%20AM.png)
 
 3. Set Fields: Title, Table, View, Filter, Display Field
 4. Set the Option Schema to:   
@@ -212,7 +212,7 @@ The primary difference with this widget is that when you drag it onto your page 
 3. Choose the Section “**Table, Filter & Fields**”.
 
 4. Move the field **View** between **Table** and **Filter**.
-![Add view to form](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-30%20at%201.18.33%20PM.png)
+![Add view to form](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-30%20at%201.18.33%20PM.png)
 
 5. Click **Save**.
 
