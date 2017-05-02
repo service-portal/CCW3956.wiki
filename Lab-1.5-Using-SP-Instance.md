@@ -6,7 +6,7 @@ To give a fair comparison, we will create a similar widget. But when you configu
 ![VTB view](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-30%20at%206.56.24%20AM.png)
 
 
-## Create a table that extends sp_instance_table
+# Create a table that extends sp_instance_table
 1. Using STUDIO click Create Application File.
 
 ![create application file](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-05-02%20at%209.46.31%20AM.png)
@@ -21,7 +21,7 @@ To give a fair comparison, we will create a similar widget. But when you configu
 
 4. Click Submit
 
-## Create a script include to help build a reference qualifier
+# Create a script include to help build a reference qualifier
 1. Using STUDIO click Create Application File.
 
 ![create application file](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-05-02%20at%209.46.31%20AM.png)
@@ -58,5 +58,18 @@ To give a fair comparison, we will create a similar widget. But when you configu
 ```
 4. Click Submit.
 
-## Create a reference field to select a view
+# Create a reference field to select a view
 
+1. Using STUDIO click on the table **Card List Instance**
+(If you don’t see a place to add a new column, close the tab and open the Card List Instance table again)
+
+2. Add a new column
+
+        Type: **Reference**
+        Column Label: **View** 
+        Column Name: **view** 
+        Reference: **UI View** (sys_ui_view) 
+        Display: **checked**
+
+3. Right click the header and select **Save**.
+4. Near the bottom of the form, under Related Links, click **Advanced view**
