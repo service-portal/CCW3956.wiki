@@ -10,7 +10,7 @@ This guide contains exercises that will teach you best practices for developing 
 
 2. [Handling the empty State](Lab2-Handling-the-empty-State)
 
-3. Embedded widgets and directives
+3. [Embedded widgets and directives](Lab-3-Embedded-widgets-and-directives)
 
 4. Sharing data and events
 
