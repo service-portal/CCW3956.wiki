@@ -25,3 +25,50 @@ For more field types, or if your widget options require ui-policy or client scri
 ![Add a widget](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-26%20at%208.35.42%20PM.png)
 
 3. Click Submit
+
+Optional: Open the properties menu and check **Enable Preview** With preview enabled, click on the preview button any time you want to see a real time preview of your widget in action.
+
+**Define widget options**
+
+1. Select **Edit option schema** from the widget properties menu.
+
+![Edit Option Schema](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-26%20at%208.41.48%20PM.png)
+2. Click the [ + ] button and add the following values:
+
+Label : **Title**
+Name: **title**
+Type: **String**
+Hint: **The title for the card list**
+
+3. Click [ + ] again add another option:
+
+Label: **Table**
+Name: **table**
+Type: **string**
+Hint: **The table to query**
+
+4. Click [ + ] again add another option:
+
+Label: **Filter**
+Name: **filter**
+Type: **string**
+Hint: **The filter query string**
+
+5. Click [ + ] again add a final option:
+
+
+Label: **Card Fields**
+Name: **fields**
+Type: **string**
+Hint: **Comma separated list of field names to include on the cards**
+
+6. Click **Save**
+
+7. Click **Save** on the widget editor again. This is very important!
+
+## Use the options to render a list of records
+
+You can refer to any option value in your widget client script or server script as **options.optionName**. Use the options to render a list of records.
+
+Add this to the widget Server Script
+
