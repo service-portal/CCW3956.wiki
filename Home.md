@@ -8,7 +8,7 @@ This guide contains exercises that will teach you best practices for developing 
 
     1.5 [Using SP Instance](Lab-1.5-Using-SP-Instance)
 
-2. Handling the empty State
+2. [Handling the empty State](Lab2-Handling-the-empty-State)
 
 3. Embedded widgets and directives
 
