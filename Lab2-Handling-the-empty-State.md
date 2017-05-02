@@ -41,7 +41,8 @@ if (!isConfigured()) {
     c.data = { 
         "primaryField": "number", 
         "cardFields": "category", 
-        "rows": [{"sys_id":"1", "number":"INC0000002",
+        "rows": [{"sys_id":"1", 
+                  "number":"INC0000002",
                   "short_description":"Network file shares access issue",                 
                   "category":"Network",
                   "priority":"1 - Critical"}, 
@@ -56,5 +57,10 @@ if (!isConfigured()) {
 } 
 ```
 # Try it out
-Open the designer in a new tab [instance]/$spd.do 
-Edit the Incident Workspace page 
+1. Open the designer in a new tab [instance]/$spd.do 
+2. Edit the Incident Workspace page 
+
+
+3. Delete the Card List widget from the left column by clicking on the delete button when hovering over the widget. When it asks you to confirm, click **Yes**
+4. Drag a new instance of the Card List widget from the widget list to the left column again.
+5. Now you will see a much better example of the card list before it’s even configured: 
