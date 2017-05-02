@@ -34,20 +34,25 @@ if (!isConfigured()) {
 1. If you want to go for a richer experience, change the client script to this:
 ```javascript
 if (!isConfigured()) { 
-// Provide demo data if options.title is empty 
-c.options.title = "My active incidents"; 
-c.options.priority_field = "priority"; 
-c.options.display_field = "short_description"; 
-c.data = { 
-"primaryField": "number", 
-"cardFields": "category", 
-"rows": [ 
-{"sys_id":"1", "number":"INC0000002","short_description":"Network file shares access issue","category":"Network","priority":"1 - Critical"}, 
-{"sys_id":"2", "number":"INC0000003","short_description":"I need a mouse","category":"Hardware","priority":"4 - Low"} 
-] 
-} 
+    // Provide demo data if options.title is empty 
+    c.options.title = "My active incidents"; 
+    c.options.priority_field = "priority"; 
+    c.options.display_field = "short_description"; 
+    c.data = { 
+        "primaryField": "number", 
+        "cardFields": "category", 
+        "rows": [{"sys_id":"1", "number":"INC0000002",
+                  "short_description":"Network file shares access issue",                 
+                  "category":"Network",
+                  "priority":"1 - Critical"}, 
+                  {"sys_id":"2", 
+                   "number":"INC0000003",
+                   "short_description":"I need a mouse",
+                   "category":"Hardware",
+                   "priority":"4 - Low"}] 
+            } 
 } else if (c.data && c.data.cardFields) { 
-c.cardFields = getCardFields(c.data.cardFields, c.data.primaryField); 
+    c.cardFields = getCardFields(c.data.cardFields, c.data.primaryField); 
 } 
 ```
 # Try it out
