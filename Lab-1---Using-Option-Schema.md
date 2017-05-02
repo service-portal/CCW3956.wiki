@@ -35,44 +35,44 @@ Optional: Open the properties menu and check **Enable Preview** With preview ena
 
 2. Click the [ + ] button and add the following values:
 
-Label : **Title**
+    Label : **Title**
 
-Name: **title**
+    Name: **title**
 
-Type: **String**
+    Type: **String**
 
-Hint: **The title for the card list**
+    Hint: **The title for the card list**
 
 3. Click [ + ] again add another option:
 
-Label: **Table*
+    Label: **Table**
 
-Name: **table**
+    Name: **table**
 
-Type: **string**
+    Type: **string**
 
-Hint: **The table to query**
+    Hint: **The table to query**
 
 4. Click [ + ] again add another option:
 
-Label: **Filter**
+    Label: **Filter**
 
-Name: **filter**
+    Name: **filter**
 
-Type: **string**
+    Type: **string**
 
-Hint: **The filter query string**
+    Hint: **The filter query string**
 
 5. Click [ + ] again add a final option:
 
 
-Label: **Card Fields**
+    Label: **Card Fields**
 
-Name: **fields**
+    Name: **fields**
 
-Type: **string**
+    Type: **string**
 
-Hint: **Comma separated list of field names to include on the cards**
+    Hint: **Comma separated list of field names to include on the cards**
 
 6. Click **Save**
 
@@ -116,4 +116,25 @@ function() {
       };
 }
 ```
+
+Add this to the SCSS
+```css
+    .fields {
+        $dl-horizontal-offset: 120px;
+        dt {
+            font-weight: normal;
+            color: $text-muted;
+            float: left;
+            width: ($dl-horizontal-offset - 20);
+            clear: left;
+            text-align: right;
+            @include text-overflow;
+          }
+    dd {
+        @include clearfix;
+        margin-left: $dl-horizontal-offset;
+       }
+    }
+'''
+
 
