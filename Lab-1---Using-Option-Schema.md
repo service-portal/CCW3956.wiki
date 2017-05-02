@@ -35,10 +35,10 @@ Optional: Open the properties menu and check **Enable Preview** With preview ena
 
 2. Click the [ + ] button and add the following values:
 
-Label : **### Title**
-Name: **### title**
-Type: **### String**
-Hint: **### The title for the card list**
+Label : ### Title
+Name: ### title
+Type: ### String
+Hint: ### The title for the card list
 
 3. Click [ + ] again add another option:
 
