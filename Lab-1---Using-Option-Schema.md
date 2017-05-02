@@ -83,45 +83,27 @@ Hint: **Comma separated list of field names to include on the cards**
 You can refer to any option value in your widget client script or server script as **options.optionName**. Use the options to render a list of records.
 
 Add this to the widget Server Script
-
 `(function() {
 
 /* populate the 'data' object */
 
 /* e.g., data.table = $sp.getValue('table'); */
 
-if (options.table) {
-
-data.rows = [];
-
-var gr = new GlideRecord(options.table);
-
-gr.addEncodedQuery(options.filter);
-
-gr.setLimit(25);
-
-gr.query();
-
-if (!data.primaryField) {
-
-data.primaryField = gr.getDisplayName();
-
-}
-
-var fields = "sys_id," + data.primaryField + "," + options.fields;
-
-data.fields = $sp.getFieldsObject(gr, fields);
-
-while(gr.next()) {
-
-var row = {};
-
-$sp.getRecordDisplayValues(row, gr, fields);
-
-data.rows.push(row);
-
-}
-
-}
-
+   if (options.table) {
+       data.rows = [];
+       var gr = new GlideRecord(options.table);
+       gr.addEncodedQuery(options.filter);
+       gr.setLimit(25);
+       gr.query();
+       if (!data.primaryField) {
+            data.primaryField = gr.getDisplayName();
+       }
+       var fields = "sys_id," + data.primaryField + "," + options.fields;
+       data.fields = $sp.getFieldsObject(gr, fields);
+       while(gr.next()) {
+             var row = {};
+             $sp.getRecordDisplayValues(row, gr, fields);
+             data.rows.push(row);
+       }
+   }
 })();`
