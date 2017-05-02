@@ -15,7 +15,7 @@ For more field types, or if your widget options require ui-policy or client scri
 
 **Create a card list widget**
 
-1. From Studio, Click Create Application File and type Widget in the filter. Select Widget and click Create.
+1. From Studio, Click **Create Application File** and type Widget in the filter. Select Widget and click Create.
 
 2. Create a new widget with the following values:
  Name: CardListSimple
