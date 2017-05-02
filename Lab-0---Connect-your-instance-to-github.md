@@ -9,9 +9,9 @@ This lab guide will walk you through each of the labs but if you fall behind or 
 
 3. Choose Import from Source Control
 
-![Import from source control](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-26%20at%2012.27.36%20PM.png)
+![Import from source control](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-26%20at%2012.27.36%20PM.png)
 
-![Import application](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-26%20at%2012.28.03%20PM.png)
+![Import application](https://github.com/service-portal/documentation/blob/master/CCW3956/Screen%20Shot%202017-04-26%20at%2012.28.03%20PM.png)
 
 In URL type: **https://github.com/service-portal/CCW3956.git**
 
@@ -21,7 +21,7 @@ Leave user name and password blank
 
 5. When it’s done loading, click **SelectApplication**. In the application list select **Reusable Widgets**.
 
-![Load application](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-26%20at%2012.38.10%20PM.png)
+![Load application](https://github.com/service-portal/documentation/blob/master/CCW3956/Screen%20Shot%202017-04-26%20at%2012.38.10%20PM.png)
 
 
 At any time you can switch to a branch by opening the Source Control menu and selecting **Switch Branch**. Switching branches will reset your local changes and automatically apply the changes from the branch to your instance.
