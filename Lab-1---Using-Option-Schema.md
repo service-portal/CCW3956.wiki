@@ -228,3 +228,12 @@ When you edited the instance options for the card list it wrote the following JS
 	}
 }
 ```
+
+# Optional
+At this point, if you are behind or want to get your instance up to parity with the lab guide you can check out the branch lab_1_complete using STUDIO. 
+### This is optional and you will lose all of your local changes.
+1. To check out that branch, open STUDIO and click on the Source Control menu.
+![Switch branch](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-28%20at%201.35.53%20PM.png)
+
+2. Select lab_1_complete from the list and click Switch Branch.
+![Switch branch lab 1 ](https://github.com/service-portal/CCW3956/blob/master/images/Screen%20Shot%202017-04-28%20at%201.38.59%20PM.png)
