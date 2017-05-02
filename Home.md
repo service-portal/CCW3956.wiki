@@ -1,1 +1,7 @@
-Welcome to the CCW3956 wiki!
+This guide contains exercises that will teach you best practices for developing applications on Service Portal.
+
+0. Connect your instance to github
+
+1. Using option schema
+
+..
