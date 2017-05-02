@@ -230,7 +230,6 @@ Page title: Incident Workspace Page ID: iw
 5. Drag the widget Card List to the left column.
 
 6. Click on the edit icon and set the following instance options:
-
 Title: **Active Incidents**   
 Table: **Incident**    
 View: **Mobile**    
