@@ -4,3 +4,23 @@ This lab guide will walk you through each of the labs but if you fall behind or 
 
 ## Import the lab playground from github
 1. Go to STUDIO in your navigator or go to /$studio.do in your instance
+
+2. You should see a dialog titled “Load Application”. If not click on the File menu.
+
+3. Choose Import from Source Control
+
+![Import from source control](https://servicenow.app.box.com/file/166087192806)
+
+![Import Application](https://servicenow.app.box.com/file/166087101518)
+
+In URL type: **https://github.com/service-portal/CCW3956.git**
+
+Leave user name and password blank
+
+4. Click Import
+
+5. When it’s done loading, click **SelectApplication**. In the application list select **Reusable Widgets**.
+
+![Load Application](https://servicenow.app.box.com/file/166087251693)
+
+At any time you can switch to a branch by opening the Source Control menu and selecting **Switch Branch**.Switching branches will reset your local changes and automatically apply the changes from the branch to your instance.
