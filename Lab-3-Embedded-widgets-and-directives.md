@@ -6,7 +6,7 @@ We can separate the card from the card list by moving the card template to a dir
 3.Click **New**  
 4. Use the following values for the new Angular Provider:  
   Type: **Directive**  
-  Name: **card**
+  Name: **card**   
   Client Script:
 ```javascript
 function() {
