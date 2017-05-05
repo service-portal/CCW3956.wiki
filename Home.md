@@ -12,7 +12,7 @@ This guide contains exercises that will teach you best practices for developing 
 
 3. [Embedded widgets and directives](Lab-3-Embedded-widgets-and-directives)
 
-4. Sharing data and events
+4. [Sharing data and events](Lab-4:-Sharing-data-and-events)
 
 5. Rest APIs & Server Script
 
