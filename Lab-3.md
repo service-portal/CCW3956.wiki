@@ -1,5 +1,7 @@
+# Embedded Widgets and Directives
+
 As your widgets become more complex you will want to break them up into smaller manageable components. Those components could then be reused elsewhere or just help define the connections between parts of your application.
-# Move the card template to a directive
+## Move the card template to a directive
 We can separate the card from the card list by moving the card template to a directive.   
 1. Open the widget Card List in the platform UI by going to [instance]/sp_widget_list.do  
 2. Scroll down to the bottom of the widget find the related list Angular Providers  
@@ -73,7 +75,7 @@ Cons:
 
 This lab is ultimately about componentizing and so we want to isolate the rendering of the card from the card list widget.
 
-# Use <workspace-card> in the widget template
+## Use <workspace-card> in the widget template
 1. Open the Card List widget
 2. Set the HTML Template to:
 ```html
@@ -148,7 +150,7 @@ function() {
 }
 ```
 
-# Embed filter widget
+## Embed filter widget
 You can embed a widget inside your html template using the <sp-widget /> directive. To read more about embedded widgets go here: https://github.com/service-portal/documentation/blob/master/documentation/widget_embedded.md
 
 What about embedding a widget inside another widget? The modal widget is nothing more than a modal dialog wrapper that loads another widget inside of it. The modal widget has a few options that help with loading and closing:
