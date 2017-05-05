@@ -1,3 +1,5 @@
+# Using option schema
+
 This lab starts out with a quick introduction to Widget Options. The Widget’s Options Schema is a way to define configuration options (or parameters) that your widget can accept. For example, the cool clock widget has two options defined, a timezone and second hand color. Whenever you use an instance of the cool clock widget, you can specify values for both of those options.
 
 The options schema supports the following field types:
@@ -157,7 +159,7 @@ Add this to the HTML Template
 </div>
 ```
 **Save the widget**
-# Add the card list to a page using the Service Portal designer
+## Add the card list to a page using the Service Portal designer
 
 1. Open the designer by opening a new tab and going to [instance]/$spd.do
 2. Type in the filter to find the page called Playground. Open the page Playground home
@@ -171,7 +173,7 @@ Add this to the HTML Template
 4. Under the widgets toolbox, find the widget Card List Simple and drag it to the left column.
 ![Drag and drop the widget](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-28%20at%207.38.02%20AM.png)
 
-# Configure the widget using instance options
+## Configure the widget using instance options
 
 1. Hover over the widget and click the edit pencil
 2. Enter the following values and click **Save**
@@ -229,7 +231,7 @@ When you edited the instance options for the card list it wrote the following JS
 }
 ```
 
-# Optional
+## Optional
 At this point, if you are behind or want to get your instance up to parity with the lab guide you can check out the branch lab_1_complete using STUDIO. 
 ### This is optional and you will lose all of your local changes.
 1. To check out that branch, open STUDIO and click on the Source Control menu.
