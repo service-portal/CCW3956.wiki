@@ -6,7 +6,7 @@ To give a fair comparison, we will create a similar widget. But when you configu
 ![VTB view](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-30%20at%206.56.24%20AM.png)
 
 
-# Create a table that extends sp_instance_table
+## Create a table that extends sp_instance_table
 1. Using STUDIO click Create Application File.
 
 ![create application file](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-02%20at%209.46.31%20AM.png)
@@ -21,7 +21,7 @@ To give a fair comparison, we will create a similar widget. But when you configu
 
 4. Click Submit
 
-# Create a script include to help build a reference qualifier
+## Create a script include to help build a reference qualifier
 1. Using STUDIO click Create Application File.
 
 ![create application file](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-02%20at%209.46.31%20AM.png)
@@ -58,7 +58,7 @@ To give a fair comparison, we will create a similar widget. But when you configu
 ```
 4. Click Submit.
 
-# Create a reference field to select a view
+## Create a reference field to select a view
 
 1. Using STUDIO click on the table **Card List Instance**
 (If you don’t see a place to add a new column, close the tab and open the Card List Instance table again)
@@ -77,7 +77,7 @@ Display: **checked**
 Use reference qualifier: Advanced Reference qual: javascript:"sys_idIN" + new x_snc_reusable_wid.ListViewHelper().getViewsForList(current.table)   
 6. Click **Update**.
 
-# Clone Card list widget
+## Clone Card list widget
 1. Using STUDIO click on the widget Card List Simple
 2. Open the widget properties menu and select **Clone** **“Card List Simple”**.
 
@@ -86,7 +86,7 @@ Use reference qualifier: Advanced Reference qual: javascript:"sys_idIN" + new x_
 3. Name the new widget: **Card List**
 4. Click **Submit**.
 
-# Edit Card List widget in the platform
+## Edit Card List widget in the platform
 The widget editor doesn’t currently offer a way to do this step. Open the new Card List widget using the platform by using the widget properties menu and selecting **Open in platform**.
 
 1. Ensure the widget name is “Card List”   
@@ -203,7 +203,7 @@ function() {
 
 The primary difference with this widget is that when you drag it onto your page from the designer it will create the instance record in the table *card_list_instance. Editing records in that table will apply the reference qualifier on the view field and make it super simple to define a view that can be shared across different card lists on the platform.
 
-# Configure the card_list_instance form
+## Configure the card_list_instance form
 
 1. In a new tab go to [instance]/x_snc_reusable_wid_card_list_instance.do
 
@@ -216,7 +216,7 @@ The primary difference with this widget is that when you drag it onto your page 
 
 5. Click **Save**.
 
-# Add the new card list to a page
+## Add the new card list to a page
 
 1. Using STUDIO click Create Application File.
 
