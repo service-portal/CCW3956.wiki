@@ -134,7 +134,6 @@ Angular Providers can’t be created from Studio so you need to create it using 
 
 1. Open your instance in a new tab:    
    [instance]/
-
 2. Type **Service Portal** in the navigator and select **Angular Providers**
 3. At the top of the list click **New**
 4. Add a new Widget Angular Provider with the following values:   
