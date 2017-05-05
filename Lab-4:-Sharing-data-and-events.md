@@ -13,13 +13,13 @@ To share data between widgets you can use a custom javascript dependency or an a
 # Add a toolbar widget
 1. Using STUDIO click Create Application File.
 2. Select Service Portal -> Widget. Click Create.
-3. On the widget editor click Create a new widget. Use the following values:
+3. On the widget editor click Create a new widget. Use the following values:   
    Widget name: **Workspace header**   
    Widget ID: **workspace_header**   
 
 Click **Submit**.
 
-4. Edit the option schema with the following values:
+4. Edit the option schema with the following values:   
    Label: **Title**
    Name: **title**
    Type: **string**
@@ -31,9 +31,9 @@ Click **Submit**.
 
    Label: **Count expressions**   
    Name: **count_expressions**   
-   Hint: **Label,query;Label,query;... **  
+   Hint: **Label,query;Label,query;...**  
    Default Value: **Unassigned Incidents,assigned_toISEMPTY;New Incidents,state=1**   
-   Type: **string **  
+   Type: **string**  
 
 5. Click **Save**
 6. Enter this for the HTML Template:
