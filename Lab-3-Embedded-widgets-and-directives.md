@@ -147,3 +147,106 @@ function() {
 	
 }
 ```
+
+# Embed filter widget
+You can embed a widget inside your html template using the <sp-widget /> directive. To read more about embedded widgets go here: https://github.com/service-portal/documentation/blob/master/documentation/widget_embedded.md
+
+What about embedding a widget inside another widget? The modal widget is nothing more than a modal dialog wrapper that loads another widget inside of it. The modal widget has a few options that help with loading and closing:
+
+Options: 
+* embeddedWidgetId : string
+* embeddedWidgetOptions : object
+* afterOpen : callback
+* afterClose: callback
+* beforeRender: callback
+
+Follow along to see how you can use the modal widget to embed the sn-desktop-filter widget in the card list heading:
+
+1. Open the Card List widget
+2. Use the following code for the HTML Template:
+```html
+<div>
+  <sp-widget widget="c.filterModal" ng-if="c.filterModal"></sp-widget>
+  <div class="panel panel-default">
+    <div class="panel-heading">
+      <a href="javascript:void(0)" ng-click="c.showFilter($event)" class="pull-right"><span class="glyphicon glyphicon-search"></span></a> <span class="h3 panel-title">{{::c.options.title}}</span>
+    </div>
+    <div class="panel-body">
+      <workspace-card ng-repeat="row in c.data.rows track by row.sys_id"
+                      row="::row" 
+                      primary-field="::c.data.primaryField"
+                      display-field="::c.options.display_field"
+                      priority-field="::c.options.priority_field"
+                      fields="::c.data.fields"
+                      card-fields="::c.cardFields"></workspace-card>
+    </div>
+  </div>
+</div>
+```
+3. Add the following 2 functions anywhere inside your client controller:
+```javascript
+c.showFilter = function showFilter(event) {
+		var filterModalCtrl;
+		event.preventDefault();
+		event.stopPropagation();
+		
+		var unregister = $scope.$on("snfilter:update_query", function(e, query) {
+			e.stopPropagation();
+			e.preventDefault();
+			console.info("new Query", massageEncodedQuery(query));
+			// Todo: call webservice for data
+			filterModalCtrl.close();
+		});
+		
+		var filterModal = angular.copy(c.data.filterModal);
+		filterModal.options.afterOpen = function(ctrl){
+			filterModalCtrl = ctrl;
+			$scope.$broadcast("snfilter:initialize_query", massageEncodedQuery(c.options.filter));
+		};
+		
+		filterModal.options.afterClose = function() {
+			unregister();
+			c.filterModal = null;
+			filterModalCtrl = null;
+		};
+		c.filterModal = filterModal;
+	}
+function massageEncodedQuery(query) {
+		return (query) ? query.replace(/CONTAINS/g, "LIKE").replace(/DOES NOT CONTAIN/g, "NOT LIKE") : query;
+	}
+```
+4. Your server script should look like this:
+```javascript
+(function() {
+	/* populate the 'data' object */
+	/* e.g., data.table = $sp.getValue('table'); */
+
+	if (options.table) {
+		data.filterModal = $sp.getWidget('widget-modal', {'embeddedWidgetId': 'sn-desktop-filter', 'embeddedWidgetOptions': { table: options.table, initialQuery: options.filter }});
+		data.cardFields = $sp.getListColumns(options.table, options.view_dv);
+		data.rows = [];
+		var gr = new GlideRecord(options.table);
+		gr.addEncodedQuery(options.filter);
+		gr.setLimit(25);
+		gr.query();
+		if (!data.primaryField) {
+				data.primaryField = gr.getDisplayName();
+			}
+		var fields = "sys_id," + data.primaryField + "," + data.cardFields;
+		data.fields = $sp.getFieldsObject(gr, fields);
+		while(gr.next()) {
+			var row = {};
+			$sp.getRecordDisplayValues(row, gr, fields);
+			data.rows.push(row);
+		}
+	}
+	
+})();
+```
+5. Save the widget
+6. Test the widget using the incident workspace page in a new tab. Go to: [instance]/$sp.do?id=iw
+
+You should see a new glyph icon in the header of the card list
+
+7. Click on the filter icon. The filter builder from the platform UI List v3 will be loaded in a modal.
+8. Make changes to the filter and click Run. Nothing happens yet beyond a console log statement showing the updated query. In the next section, you will see how to fetch new data for the card list using a web service and the new query.
