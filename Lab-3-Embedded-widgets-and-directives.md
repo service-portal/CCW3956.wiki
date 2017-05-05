@@ -60,3 +60,36 @@ function() {
 	};
 }
 ```
+Notice how the template is embedded right in the directive. Understand the pros and cons:   
+
+Pros: 
+* Keeps the template close to the directive code
+* Allows you to pass in a different template as a scope parameter
+* Can be reused without providing an angular template
+
+Cons:
+* Template isn’t cached
+* Directive can get very large   
+This lab is ultimately about componentizing and so we want to isolate the rendering of the card from the card list widget.
+
+# Use <workspace-card> in the widget template
+1. Open the Card List widget
+1. Set the HTML Template to:
+```html
+<div>
+  <div class="panel panel-default">
+    <div class="panel-heading">
+      <span class="h3 panel-title">{{::c.options.title}}</span>
+    </div>
+    <div class="panel-body">
+      <workspace-card ng-repeat="row in c.data.rows track by row.sys_id"
+                      row="::row" 
+                      primary-field="::c.data.primaryField"
+                      display-field="::c.options.display_field"
+                      priority-field="::c.options.priority_field"
+                      fields="::c.data.fields"
+                      card-fields="::c.cardFields"></workspace-card>
+    </div>
+  </div>
+</div>
+```
