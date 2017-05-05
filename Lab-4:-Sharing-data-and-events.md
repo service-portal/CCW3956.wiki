@@ -13,16 +13,17 @@ To share data between widgets you can use a custom javascript dependency or an a
 # Add a toolbar widget
 1. Using STUDIO click Create Application File.
 2. Select Service Portal -> Widget. Click Create.
-3. On the widget editor click Create a new widget. Use the following values:   
+3. On the widget editor click Create a new widget. Use the following values:  
+ 
    Widget name: **Workspace header**   
    Widget ID: **workspace_header**   
 
 Click **Submit**.
 
 4. Edit the option schema with the following values:   
-   Label: **Title**
-   Name: **title**
-   Type: **string**
+   Label: **Title**   
+   Name: **title**   
+   Type: **string**   
    
    Label: **Table**   
    Name: **table**   
