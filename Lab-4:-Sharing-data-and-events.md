@@ -18,7 +18,7 @@ To share data between widgets you can use a custom javascript dependency or an a
    Widget name: **Workspace header**   
    Widget ID: **workspace_header**   
 
-Click **Submit**.
+   Click **Submit**.
 
 4. Edit the option schema with the following values:   
    Label: **Title**   
