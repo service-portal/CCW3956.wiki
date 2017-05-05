@@ -79,3 +79,97 @@ $workspace-header-padding: 5px !default;
   }
 }
 ```
+8. Enter this for Client Script:
+```javascript
+function($http) {
+  /* widget controller */
+  var c = this;
+	
+	var countExpressions = c.options.count_expressions.split(";");
+	c.counters = [];
+	for(var i=0;i<=countExpressions.length-1;i++) {
+		var parts = countExpressions[i].split(",");
+		var counter = makeCounter(parts[0], parts[1]);
+		runCounter(counter);
+		c.counters.push(counter);
+	}
+	
+	function runCounter(counter) {
+		var url = "/api/now/stats/"+ c.options.table +"?sysparm_query="+ counter.filter +"&sysparm_count=true";
+		$http.get(url).then(function(response) {
+			counter.count = response.data.result.stats.count;
+		});
+	}
+	
+	function makeCounter(label, filter) {
+		return {label: label, filter: filter, count: 0};
+	}
+}
+```
+9. Save the widget. 
+
+In summary, this widget can show a heading and counts.
+
+When you configure the instance options for this widget you can provide count expressions in the following format: 
+  
+   Label,filter   
+
+   Label: **A string to show below the count**   
+   Filter: **An encoded query string**   
+
+   Separate multiple count expressions with a semi-colon.   
+
+For each count expression, it will display the label and call the stats rest api to get a count of records matching the filter. This isn’t very intuitive to configure or efficient to execute but it can be easily modified later to use a shared data source. The takeaway here is that we aren’t using Server Script at all. You will soon see how to provide data to your widgets via rest endpoints.
+
+# Add the toolbar to the Incident Workspace page
+1. Open the Service Portal designer in a new tab by going to [instacnce]/$spd.do
+2. Open the Incident Workspace page.
+3. Drag a new 12 column container to the very top of the page above the existing [3 | 9] layout like this: 
+4. Drag the Workspace header widget into that new container:
+
+# Create an angular provider
+Now that you have 2 widgets on a page using nearly the same data source, it’s time to create a data service that both widgets can use. It’s important to remember that since widgets are just angular directives, all the widgets on a page will use the same instance of an angular service. It’s just an instance of an object that is accessible by any widget that chooses to use it.
+
+Angular Providers can’t be created from Studio so you need to create it using the platform.
+
+1. Open your instance in a new tab:    
+   [instance]/
+
+2. Type **Service Portal** in the navigator and select **Angular Providers**
+3. At the top of the list click **New**
+4. Add a new Widget Angular Provider with the following values:   
+   Type: **Service**   
+   Name: **workspaceData**   
+   Client Script:   
+```javascript
+function(amb) {
+	var watcher;
+	var dataUpdatedHandlers = [];
+	function init(table, filter) {
+		if (watcher) {
+			watcher.unsubscribe();
+		}
+
+		if (table && filter) {
+			var watcherChannel = amb.getChannelRW(table, filter);
+			amb.connect();
+			watcher = watcherChannel.subscribe(function(message) {
+				if (!message.data) {
+					return;
+				}
+				dataUpdatedHandlers.forEach(function(fn) { fn.call(fn); });
+			});
+		}
+	}
+	return {
+		onDataUpdated: function(callbackFn) {
+			dataUpdatedHandlers.push(callbackFn);
+		},
+		initRecordWatcher: function(table, filter) {
+			init(table, filter);
+		}
+	};
+}
+```
+
+
