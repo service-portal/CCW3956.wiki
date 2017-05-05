@@ -75,7 +75,7 @@ This lab is ultimately about componentizing and so we want to isolate the render
 
 # Use <workspace-card> in the widget template
 1. Open the Card List widget
-1. Set the HTML Template to:
+2. Set the HTML Template to:
 ```html
 <div>
   <div class="panel panel-default">
@@ -93,4 +93,57 @@ This lab is ultimately about componentizing and so we want to isolate the render
     </div>
   </div>
 </div>
+```
+3. Set the client script to:
+```javascript
+function() {
+	/* widget controller */
+	var c = this;
+	
+	if (!isConfigured()) {
+		// Provide demo data if options.title is empty
+		c.options.title = "My active incidents";
+		c.options.priority_field = "priority";
+		c.options.display_field = "short_description";
+		c.data = {
+			"fields": {"category": {"label": "Category"}, "opened_by": {"label": "Opened By"}},
+			"primaryField": "number",
+			"cardFields": "category,opened_by",
+			"rows": [
+				{"sys_id":"1", "number":"INC0000002","short_description":"Network file shares access issue","category":"Network","priority":"1 - Critical","opened_by":"admin"},
+				{"sys_id":"2", "number":"INC0000003","short_description":"I need a mouse","category":"Hardware","priority":"4 - Low","opened_by":"Garfield"}
+			]
+		}
+	} 
+	
+	c.cardFields = getCardFields(c.data.cardFields, c.data.primaryField);
+	
+	c.getPrimaryField = function getPrimaryField(row) {
+		return row[c.data.primaryField];
+	};
+	
+	function getCardFields(allFields, primaryField) {
+		var cardFields = [];
+		allFields = allFields.split(",");
+		var exclude = [primaryField, c.options.display_field, c.options.priority_field];
+		for (var i = allFields.length-1; i>= 0; i--){
+			if (exclude.indexOf(allFields[i]) == -1) {
+				cardFields.push(allFields[i]);
+			}
+		}
+		return cardFields;
+	}
+	
+	function isConfigured() {
+		if (!c.options) {
+			return false;
+		}
+		
+		if (typeof c.options.title === "undefined")
+			return false;
+		
+		return true;
+	}
+	
+}
 ```
