@@ -1,9 +1,9 @@
-### Providing an empty state
+# Providing an empty state
 
 When you dropped the card list widget onto the page using the designer it was nothing more than a box with an outline. Even editing the instance options only slightly revealed what the widget does. When practical, your widgets should provide an empty state and tip users off about how to proceed and what it will look like when it has data.
 
 Using the Demo data field on a widget is good for previewing a widget in the widget editor but won’t work in the designer. This is because the demo data is overwritten as soon as there is an instance record. Here are a couple of ways you can provide an empty state for a good experience in the designer.   
-# Show a default title
+## Show a default title
 1. From STUDIO, Open the Card List widget.   
 2. Add the following code to the client controller:   
 ```javascript
@@ -56,7 +56,7 @@ if (!isConfigured()) {
     c.cardFields = getCardFields(c.data.cardFields, c.data.primaryField); 
 } 
 ```
-# Try it out
+## Try it out
 1. Open the designer in a new tab [instance]/$spd.do 
 2. Edit the Incident Workspace page 
 ![Delete widget](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-01%20at%2011.39.57%20AM.png)
