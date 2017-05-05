@@ -10,7 +10,7 @@ You can easily drop widgets onto a page and have them all do their own thing. A 
 
 To share data between widgets you can use a custom javascript dependency or an angular provider called a service. In this lab you will create a toolbar widget, data service, and then use that data service across your widgets.
 
-# Add a toolbar widget
+## Add a toolbar widget
 1. Using STUDIO click Create Application File.
 2. Select Service Portal -> Widget. Click Create.
 3. On the widget editor click Create a new widget. Use the following values:  
@@ -121,13 +121,13 @@ When you configure the instance options for this widget you can provide count ex
 
 For each count expression, it will display the label and call the stats rest api to get a count of records matching the filter. This isn’t very intuitive to configure or efficient to execute but it can be easily modified later to use a shared data source. The takeaway here is that we aren’t using Server Script at all. You will soon see how to provide data to your widgets via rest endpoints.
 
-# Add the toolbar to the Incident Workspace page
+## Add the toolbar to the Incident Workspace page
 1. Open the Service Portal designer in a new tab by going to [instacnce]/$spd.do
 2. Open the Incident Workspace page.
 3. Drag a new 12 column container to the very top of the page above the existing [3 | 9] layout like this: 
 4. Drag the Workspace header widget into that new container:
 
-# Create an angular provider
+## Create an angular provider
 Now that you have 2 widgets on a page using nearly the same data source, it’s time to create a data service that both widgets can use. It’s important to remember that since widgets are just angular directives, all the widgets on a page will use the same instance of an angular service. It’s just an instance of an object that is accessible by any widget that chooses to use it.
 
 Angular Providers can’t be created from Studio so you need to create it using the platform.
