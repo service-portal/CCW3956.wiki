@@ -69,7 +69,8 @@ Pros:
 
 Cons:
 * Template isn’t cached
-* Directive can get very large   
+* Directive can get very large      
+
 This lab is ultimately about componentizing and so we want to isolate the rendering of the card from the card list widget.
 
 # Use <workspace-card> in the widget template
