@@ -51,3 +51,31 @@ To share data between widgets you can use a custom javascript dependency or an a
     </div>
 </div>
 ```
+7. Enter this for CSS:
+```css
+$workspace-header-background: $gray-light !default;
+$workspace-header-padding: 5px !default;
+
+.workspace-header {
+	background-color: $workspace-header-background;
+  margin: 0px;
+  margin-bottom: 5px;
+  padding: $workspace-header-padding;
+  
+  @include border-top-radius(3px);
+  @include border-bottom-radius(3px);
+  
+  
+  .count {
+  	font-size: 3rem;
+    text-align: center;
+    display: inline-block;
+    margin-right: 20px;
+    
+    .count-label {
+      font-size: 1.8rem;
+    	display: block;
+    }
+  }
+}
+```
