@@ -164,7 +164,7 @@ Options:
 
 Follow along to see how you can use the modal widget to embed the sn-desktop-filter widget in the card list heading:
 
-1. Open the Card List widget
+1. Open the **Card List** widget
 2. Use the following code for the HTML Template:
 ```html
 <div>
