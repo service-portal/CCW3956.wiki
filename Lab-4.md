@@ -206,11 +206,10 @@ controller function:
 3. Add the following code just below var c = this;   
 ```javascript  
 workspaceData.initRecordWatcher(c.options.table, c.options.filter);
-workspaceData.onDataUpdated(function
-() {
-c.data.rows = [];
-c.server.update().then(function(data){
-c.data.rows = data.rows;
-});
+    workspaceData.onDataUpdated(function() {
+        c.data.rows = [];
+        c.server.update().then(function(data){
+        c.data.rows = data.rows;
+    });
 });
 ```
