@@ -76,7 +76,7 @@ Cons:
 This lab is ultimately about componentizing and so we want to isolate the rendering of the card from the card list widget.
 
 ## Use ```<workspace-card>``` in the widget template
-1. Open the Card List widget
+1. Open the **Card List** widget
 2. Set the HTML Template to:
 ```html
 <div>
