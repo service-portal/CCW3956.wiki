@@ -188,4 +188,29 @@ Use this method to start watching a table & filter for changes.
 ## Connect widgets together using data service   
 1. Using the navigator, open the Widgets list
 2. Edit the **Workspace Header** widget
-3. Scroll to the bottom of the form, open the **Angular Providers** related list, and click **Edit**
+3. Scroll to the bottom of the form, open the **Angular Providers** related list, and click **Edit**   
+![Edit providers](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-04%20at%2012.34.34%20PM.png)   
+
+4. Find **workspaceData** in the collection of angular providers. Double-click to move it to the right-side slush bucket.   
+![slush bucket](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-04%20at%201.23.46%20PM.png)   
+5. Click **Save**   
+
+Now repeat the same steps for the Card List widget so both widgets will import the workspaceData 
+service.
+
+## Use the workspaceData service inside the Card List widget   
+1. Using the widget editor, open the Card List widget
+2. Inject the workspaceData service into the Client Script by adding it as a parameter to the 
+controller function:   
+![](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-04%20at%2012.35.21%20PM.png)   
+3. Add the following code just below var c = this;   
+```javascript  
+workspaceData.initRecordWatcher(c.options.table, c.options.filter);
+workspaceData.onDataUpdated(function
+() {
+c.data.rows = [];
+c.server.update().then(function(data){
+c.data.rows = data.rows;
+});
+});
+```
