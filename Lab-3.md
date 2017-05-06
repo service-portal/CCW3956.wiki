@@ -251,7 +251,7 @@ function massageEncodedQuery(query) {
 You should see a new glyph icon in the header of the card list
 
 7. Click on the filter icon. The filter builder from the platform UI List v3 will be loaded in a modal.
-8. Make changes to the filter and click Run. Nothing happens yet beyond a console log statement showing the updated query. In the next section, you will see how to fetch new data for the card list using a web service and the new query.
 ![Filter icon](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-03%20at%208.13.31%20AM.png)
+8. Make changes to the filter and click Run. Nothing happens yet beyond a console log statement showing the updated query. In the next section, you will see how to fetch new data for the card list using a web service and the new query.
 
 ![Filter](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-03%20at%208.18.28%20AM.png)
