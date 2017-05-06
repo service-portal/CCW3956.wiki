@@ -209,7 +209,18 @@ workspaceData.initRecordWatcher(c.options.table, c.options.filter);
     workspaceData.onDataUpdated(function() {
         c.data.rows = [];
         c.server.update().then(function(data){
-        c.data.rows = data.rows;
+            c.data.rows = data.rows;
     });
 });
-```
+```    
+Your Client Script should look like this:   
+![Client controller](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-04%20at%201.39.30%20PM.png)    
+
+4. Save the widget
+
+Now when the record watcher fires, the widget will run c.server.update() and refresh the card list. 
+This isn’t optimal though
+***
+ and in the next section you will learn how to get the card list data from a 
+webservice which utilizes a data stream and is much more performant than re-running the server 
+script and serializing 25 records every time a record change is observed.
