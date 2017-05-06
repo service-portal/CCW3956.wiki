@@ -13,7 +13,7 @@ To share data between widgets you can use a custom javascript dependency or an a
 ## Add a toolbar widget
 1. Using STUDIO click Create Application File.
 2. Select Service Portal -> Widget. Click Create.
-3. On the widget editor click Create a new widget. Use the following values:  
+3. On the widget editor click **Create a new widget**. Use the following values:  
  
    Widget name: **Workspace header**   
    Widget ID: **workspace_header**   
@@ -108,7 +108,8 @@ function($http) {
 ```
 9. Save the widget. 
 
-In summary, this widget can show a heading and counts.
+In summary, this widget can show a heading and counts.   
+![widget summary](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-04%20at%2011.17.41%20AM.png)
 
 When you configure the instance options for this widget you can provide count expressions in the following format: 
   
