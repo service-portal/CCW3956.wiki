@@ -138,7 +138,9 @@ Angular Providers can’t be created from Studio so you need to create it using 
 
 1. Open your instance in a new tab:    
    [instance]/
-2. Type **Service Portal** in the navigator and select **Angular Providers**
+2. Type **Service Portal** in the navigator and select **Angular Providers**   
+![provider](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-04%20at%2012.06.28%20PM.png)   
+
 3. At the top of the list click **New**
 4. Add a new Widget Angular Provider with the following values:   
    Type: **Service**   
@@ -174,5 +176,16 @@ function(amb) {
 	};
 }
 ```
+This service has two methods:   
+* onDataUpdated(callbackFn)    
+Use this method to subscribe to data updates. For the filter defined in initRecor
+dWatcher, when a 
+record is added, updated or removed, the callback functions will be executed.
 
-
+* initRecordWatcher(table, filter)    
+Use this method to start watching a table & filter for changes.
+   
+## Connect widgets together using data service   
+1. Using the navigator, open the Widgets list
+2. Edit the **Workspace Header** widget
+3. Scroll to the bottom of the form, open the **Angular Providers** related list, and click **Edit**
