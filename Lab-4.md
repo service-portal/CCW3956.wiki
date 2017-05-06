@@ -126,8 +126,7 @@ For each count expression, it will display the label and call the stats rest api
 1. Open the Service Portal designer in a new tab by going to [instacnce]/$spd.do
 2. Open the Incident Workspace page.
 3. Drag a new 12 column container to the very top of the page above the existing [3 | 9] layout like this:   
-https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-03%20at%209.31.48%20AM.png   
-
+![widget designer](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-03%20at%209.31.48%20AM.png)
 4. Drag the Workspace header widget into that new container:
 
 ## Create an angular provider
