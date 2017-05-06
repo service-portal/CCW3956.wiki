@@ -221,4 +221,14 @@ Your Client Script should look like this:
 Now when the record watcher fires, the widget will run c.server.update() and refresh the card list. 
 _**This isn’t optimal though**_ and in the next section you will learn how to get the card list data from a 
 webservice which utilizes a data stream and is much more performant than re-running the server 
-script and serializing 25 records every time a record change is observed.
+script and serializing 25 records every time a record change is observed.   
+
+## Use the workspaceData service inside the Workspace Header widget   
+1. Using the widget editor, open the Workspace Header widget
+2. Just like you did before, inject the workspaceData service into the Client Script controller function.
+3. Add the following code just below var c = this;
+```javascript
+workspaceData.onDataUpdated(function(){
+    c.counters.forEach(function(counter){ runCounter(counter); });
+});
+```
