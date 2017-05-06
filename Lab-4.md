@@ -219,6 +219,6 @@ Your Client Script should look like this:
 4. Save the widget
 
 Now when the record watcher fires, the widget will run c.server.update() and refresh the card list. 
-_This isn’t optimal though_ and in the next section you will learn how to get the card list data from a 
+_**This isn’t optimal though**_ and in the next section you will learn how to get the card list data from a 
 webservice which utilizes a data stream and is much more performant than re-running the server 
 script and serializing 25 records every time a record change is observed.
