@@ -128,7 +128,7 @@ For each count expression, it will display the label and call the stats rest api
 3. Drag a new 12 column container to the very top of the page above the existing [3 | 9] layout like this:   
 ![widget designer](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-03%20at%209.31.48%20AM.png)
 4. Drag the Workspace header widget into that new container:   
-https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-03%20at%209.40.16%20AM.png
+![workspace](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-03%20at%209.40.16%20AM.png)
 
 ## Create an angular provider
 Now that you have 2 widgets on a page using nearly the same data source, it’s time to create a data service that both widgets can use. It’s important to remember that since widgets are just angular directives, all the widgets on a page will use the same instance of an angular service. It’s just an instance of an object that is accessible by any widget that chooses to use it.
