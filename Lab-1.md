@@ -112,9 +112,8 @@ Add this to the widget Server Script
 Add this to the Client Script:
 ```javascript
 function() {
-      /* widget controller */
       var c = this;
-      c.cardFields = c.options.fields.split(",");
+      c.cardFields = (c.options.fields) ? c.options.fields.split(",") : [];
       c.getPrimaryField = function getPrimaryField(row){
             return row[c.data.primaryField];
       };
