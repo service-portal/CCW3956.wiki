@@ -20,9 +20,10 @@ For more field types, or if your widget options require ui-policy or client scri
 1. From Studio, Click **Create Application File** and type Widget in the filter. Select Widget and click Create.
 ![Create new](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-02%20at%209.46.31%20AM.png)
 
-2. Create a new widget with the following values:
- Name: Card List Simple
+2. Create a new widget with the following values: 
 
+ Name: Card List Simple
+ 
  ID: card_list_simple
 
 ![Add a widget](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-26%20at%208.35.42%20PM.png)
