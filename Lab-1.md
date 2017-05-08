@@ -22,9 +22,9 @@ For more field types, or if your widget options require ui-policy or client scri
 
 2. Create a new widget with the following values: 
 
- Name: Card List Simple
+    Name: Card List Simple
  
- ID: card_list_simple
+    ID: card_list_simple
 
 ![Add a widget](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-26%20at%208.35.42%20PM.png)
 
