@@ -163,7 +163,7 @@ Add this to the HTML Template
 ## Add the card list to a page using the Service Portal designer
 
 1. Open the designer by opening a new tab and going to [instance]/$spd.do
-2. Type in the filter to find the page called Playground. Open the page Playground home
+2. Type in the filter to find the page called: *Playground*. Open the page Playground home
 
 ![Selectexistig page](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-28%20at%207.32.12%20AM.png)
 
