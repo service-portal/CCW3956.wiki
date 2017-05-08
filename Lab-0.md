@@ -14,13 +14,13 @@ This lab guide will walk you through each of the labs but if you fall behind or 
 
 ![Import application](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-26%20at%2012.28.03%20PM.png)
 
-In URL type: **https://github.com/service-portal/CCW3956.git**
+In URL type: ```https://github.com/service-portal/CCW3956.git```
 
 Leave user name and password blank
 
 4. Click Import
 
-5. When it’s done loading, click **SelectApplication**. In the application list select **Reusable Widgets**.
+5. When it’s done loading, click **Select Application**. In the application list select **Reusable Widgets**.
 
 ![Load application](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-04-26%20at%2012.38.10%20PM.png)
 
