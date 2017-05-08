@@ -210,6 +210,7 @@ When you dropped the card list widget into the left column it created 1 record:
           A reference between the left column and the Card List Simple Widget
 
 **Side note:** You can visualize this data tree map using the page editor:
+
         ```[instance]/sp_config?id=page_edit&p=playground_home```
 
 When you edited the instance options for the card list it wrote the following JSON object into the sp_instance.widget_parameters field:
