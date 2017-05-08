@@ -86,7 +86,7 @@ Optional: Open the properties menu and check **Enable Preview** With preview ena
 
 You can refer to any option value in your widget client script or server script as **options.optionName**. Use the options to render a list of records.
 
-Add this to the widget Server Script
+Add this to the widget **Server Script** code block:
 
 ```javascript
 (function() {
@@ -109,7 +109,7 @@ Add this to the widget Server Script
    }
 })();
 ```
-Add this to the Client Script:
+Add this to the **Client Script** code block:
 ```javascript
 function() {
       var c = this;
@@ -120,7 +120,7 @@ function() {
 }
 ```
 
-Add this to the SCSS
+Add this to the **CCS - SCSS** code block:
 ```css
 .fields {
     $dl-horizontal-offset: 120px;
@@ -140,7 +140,7 @@ Add this to the SCSS
  }
 ```
 
-Add this to the HTML Template
+Add this to the **HTML Template** code block:
 ```html
 <div>
   <div class="panel panel-default">
@@ -162,7 +162,7 @@ Add this to the HTML Template
 ```
 **Save the widget**
 
-## Add the card list to a page using the Service Portal designer
+## Add the card list to a page using the Service Portal Designer.
 
 1. Open the designer by opening a new tab and going to [instance]/$spd.do
 2. Type in the filter to find the page called: **Playground**. Open the page Playground home
