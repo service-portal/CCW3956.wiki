@@ -57,6 +57,9 @@ if (!isConfigured()) {
 } 
 ```
 ## Try it out
+
+We are going to remove the widget instance from the page and add it again to see the changes.
+
 1. Open the designer in a new tab [instance]/$spd.do 
 2. Find the **Incident Workspace** page and click to edit. 
 ![Delete widget](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-01%20at%2011.39.57%20AM.png)
