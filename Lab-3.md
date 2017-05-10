@@ -184,7 +184,7 @@ Follow along to see how you can use the modal widget to embed the **sn-desktop-f
   </div>
 </div>
 ```
-3. **ADD** the following functions below line two, inside your Client Script code block:
+3. **ADD** the following functions below line two, inside your **Client Script** code block:
 ```javascript
 c.showFilter = function showFilter(event) {
 		var filterModalCtrl;
