@@ -64,14 +64,14 @@ function() {
 ```
 Notice how the template is embedded right in the directive. Understand the pros and cons:   
 
-Pros: 
-* Keeps the template close to the directive code
-* Allows you to pass in a different template as a scope parameter
-* Can be reused without providing an angular template
+**Pros**: 
+* Keeps the template close to the directive code.
+* Allows you to pass in a different template as a scope parameter.
+* Can be reused without providing an angular template.
 
-Cons:
+**Cons**:
 * Template isn’t cached
-* Directive can get very large      
+* Directive can get very large and an unmaintainable.     
 
 This lab is ultimately about componentizing and so we want to isolate the rendering of the card from the card list widget.
 
