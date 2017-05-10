@@ -233,7 +233,7 @@ The primary difference with this widget is that when you drag it onto your page 
 
 5. From the widget list, Drag and drop the **Card List** widget to the left column.
 
-6. Click on the edit icon and set the following instance options:   
+6. Click on the pencil edit icon and set the following instance options:   
    Title: **Active Incidents**   
    Table: **Incident**    
    View: **Mobile**    
