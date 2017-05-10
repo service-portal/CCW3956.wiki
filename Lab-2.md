@@ -71,9 +71,15 @@ We are going to delete the widget instance from the page and add it again to see
 
 6. Use the edit button (pencil) add the **widget options** again:
 
-**Title**: Active Incidents
-**Table**: Incident
-**View**: Mobile
-**Filter**: active=true
-**Display Field**: short description
+   Title: **My Active Incidents**
+
+   Table: **Incident**
+
+   View: **Mobile**
+
+   Filter: **active=true**
+
+   Display Field: **short description**
+
+   Priority Field: **priority**
 
