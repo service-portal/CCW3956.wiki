@@ -223,7 +223,11 @@ The primary difference with this widget is that when you drag it onto your page 
 2. Select Service Portal -> Service Portal Page. Click Create.
 
 3. For page name and ID use the following values:   
-Page title: Incident Workspace Page ID: iw
+
+**Page title**: Incident Workspace Page 
+
+**ID**: iw
+
 
 4. Add the same [ 3 | 9 ] column layout to the default container.
 
