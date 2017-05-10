@@ -150,7 +150,7 @@ function() {
 ```
 
 ## Embed filter widget
-You can embed a widget inside your html template using the <sp-widget /> directive. To read more about embedded widgets go here: https://github.com/service-portal/documentation/blob/master/documentation/widget_embedded.md
+You can embed a widget inside your **HTML Template** using the **<sp-widget />** directive. To read more about embedded widgets go here: https://github.com/service-portal/documentation/blob/master/documentation/widget_embedded.md
 
 What about embedding a widget inside another widget? The modal widget is nothing more than a modal dialog wrapper that loads another widget inside of it. The modal widget has a few options that help with loading and closing:
 
@@ -161,10 +161,10 @@ Options:
 * afterClose: callback
 * beforeRender: callback
 
-Follow along to see how you can use the modal widget to embed the sn-desktop-filter widget in the card list heading:
+Follow along to see how you can use the modal widget to embed the **sn-desktop-filter** widget in the **Card List** heading:
 
-1. Open the **Card List** widget
-2. Use the following code for the HTML Template:
+1. Open the **Card List** widget from the STUDIO.
+2. Use the following code for the **HTML Template** code block:
 ```html
 <div>
   <sp-widget widget="c.filterModal" ng-if="c.filterModal"></sp-widget>
