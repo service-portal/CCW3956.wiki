@@ -31,7 +31,7 @@ if (!isConfigured()) {
 } 
 ```
 ## Add some demo data
-1. If you want to go for a richer experience, change the client script to this:
+1. If you want to go for a richer experience, replace it with this code instead:
 ```javascript
 if (!isConfigured()) { 
     // Provide demo data if options.title is empty 
