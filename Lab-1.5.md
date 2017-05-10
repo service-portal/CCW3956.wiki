@@ -153,10 +153,9 @@ If not you must go to [instance]/sp_widget_list.do and select the **Card List** 
 })();
 
 ```
-7. Set the **Client Controller** code block to:
+7. Set the **Client Script** code block to:
 ```javascript
 function() {
-	/* widget controller */
 	var c = this;
 	if (c.data && c.data.cardFields) {
 		c.cardFields = getCardFields(c.data.cardFields, c.data.primaryField);
