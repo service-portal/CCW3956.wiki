@@ -16,7 +16,7 @@ function isConfigured() {
     return true; 
 } 
 ```
-3. Now you can use that function to set an example title right in the controller script. Find the lines: 
+3. Now you can use that function to set an example title right in the **Client Script**. Find the lines: 
 ```javascript
 if (c.data && c.data.cardFields) { 
     c.cardFields = getCardFields(c.data.cardFields, c.data.primaryField); 
