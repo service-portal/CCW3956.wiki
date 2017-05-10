@@ -85,12 +85,12 @@ javascript:"sys_idIN" + new x_snc_reusable_wid.ListViewHelper().getViewsForList(
 
 ## Clone: Card List Simple widget
 1. Using STUDIO click on the widget Card List Simple
-2. In the widget editor, click on the hamburger menu and select **Clone** **“Card List Simple”**.
+2. In the widget editor, click on the widget properties menu (next to the save button) and select **Clone** **“Card List Simple”**.
 3. Name the new widget: **Card List**
 4. Click **Submit**.
 
 ## Edit Card List widget in the platform
-The widget editor doesn’t currently offer a way to do this step. Open the new Card List widget using the platform by using the widget hamburger menu and selecting **Open in platform**.
+Open the new Card List widget using the platform by using the widget properties menu (next to the save button) and selecting **Open in platform**.
 
 1. Ensure the widget name is “Card List”   
 If not you must go to [instance]/sp_widget_list.do and select the **Card List** widget
