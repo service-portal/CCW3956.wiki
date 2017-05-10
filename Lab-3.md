@@ -184,13 +184,16 @@ Follow along to see how you can use the modal widget to embed the **sn-desktop-f
   </div>
 </div>
 ```
-3. **ADD** the following functions below line two, inside your **Client Script** code block:
+3. Use the following code for your **Client Script** code block:
 ```javascript
-c.showFilter = function showFilter(event) {
+function($scope) {
+	var c = this;
+
+	c.showFilter = function showFilter(event) {
 		var filterModalCtrl;
 		event.preventDefault();
 		event.stopPropagation();
-		
+
 		var unregister = $scope.$on("snfilter:update_query", function(e, query) {
 			e.stopPropagation();
 			e.preventDefault();
@@ -198,13 +201,13 @@ c.showFilter = function showFilter(event) {
 			// Todo: call webservice for data
 			filterModalCtrl.close();
 		});
-		
+
 		var filterModal = angular.copy(c.data.filterModal);
 		filterModal.options.afterOpen = function(ctrl){
 			filterModalCtrl = ctrl;
 			$scope.$broadcast("snfilter:initialize_query", massageEncodedQuery(c.options.filter));
 		};
-		
+
 		filterModal.options.afterClose = function() {
 			unregister();
 			c.filterModal = null;
@@ -212,9 +215,56 @@ c.showFilter = function showFilter(event) {
 		};
 		c.filterModal = filterModal;
 	}
-function massageEncodedQuery(query) {
+	function massageEncodedQuery(query) {
 		return (query) ? query.replace(/CONTAINS/g, "LIKE").replace(/DOES NOT CONTAIN/g, "NOT LIKE") : query;
 	}
+
+	if (!isConfigured()) {
+		// Provide demo data if options.title is empty
+		c.options.title = "My active incidents";
+		c.options.priority_field = "priority";
+		c.options.display_field = "short_description";
+		c.data = {
+			"fields": {"category": {"label": "Category"}, "opened_by": {"label": "Opened By"}},
+			"primaryField": "number",
+			"cardFields": "category,opened_by",
+			"rows": [
+				{"sys_id":"1", "number":"INC0000002","short_description":"Network file shares access issue","category":"Network","priority":"1 - Critical","opened_by":"admin"},
+				{"sys_id":"2", "number":"INC0000003","short_description":"I need a mouse","category":"Hardware","priority":"4 - Low","opened_by":"Garfield"}
+			]
+		}
+	} 
+
+	c.cardFields = getCardFields(c.data.cardFields, c.data.primaryField);
+
+	c.getPrimaryField = function getPrimaryField(row) {
+		return row[c.data.primaryField];
+	};
+
+	function getCardFields(allFields, primaryField) {
+		var cardFields = [];
+		allFields = allFields.split(",");
+		var exclude = [primaryField, c.options.display_field, c.options.priority_field];
+		for (var i = allFields.length-1; i>= 0; i--){
+			if (exclude.indexOf(allFields[i]) == -1) {
+				cardFields.push(allFields[i]);
+			}
+		}
+		return cardFields;
+	}
+
+	function isConfigured() {
+		if (!c.options) {
+			return false;
+		}
+
+		if (typeof c.options.title === "undefined")
+			return false;
+
+		return true;
+	}
+
+}
 ```
 4. Your **Server Script** code block should look like this:
 ```javascript
