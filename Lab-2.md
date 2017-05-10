@@ -58,7 +58,7 @@ if (!isConfigured()) {
 ```
 ## Try it out
 1. Open the designer in a new tab [instance]/$spd.do 
-2. Edit the Incident Workspace page 
+2. Find the **Incident Workspace** page and click to edit. 
 ![Delete widget](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-01%20at%2011.39.57%20AM.png)
 
 3. Delete the Card List widget from the left column by clicking on the delete button when hovering over the widget. When it asks you to confirm, click **Yes**
