@@ -108,7 +108,7 @@ If not you must go to [instance]/sp_widget_list.do and select the **Card List** 
 "label":"Priority Field",
 "type":"string"}]
 ```
-5.Set the HTML Template to:   
+5.Set the **HTML Template** code block to:   
 ```html
 <div>
   <div class="panel panel-default">
@@ -129,12 +129,9 @@ If not you must go to [instance]/sp_widget_list.do and select the **Card List** 
   </div>
 </div> 
 ```
-6. Set Server script to:
+6. Set the **Server script** code block to:
 ```javascript
 (function() {
-	/* populate the 'data' object */
-	/* e.g., data.table = $sp.getValue('table'); */
-
 	if (options.table) {
 		data.cardFields = $sp.getListColumns(options.table, options.view_dv);
 		data.rows = [];
@@ -156,7 +153,7 @@ If not you must go to [instance]/sp_widget_list.do and select the **Card List** 
 })();
 
 ```
-7. Set the Client Controller to:
+7. Set the **Client Controller** code block to:
 ```javascript
 function() {
 	/* widget controller */
