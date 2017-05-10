@@ -74,14 +74,14 @@ Display: **checked**
 4. Near the bottom of the form, under Related Links, click **Advanced view**   
 5. In the section Reference Specification. Set the following values:
 
-**Use reference qualifier**: Advanced Reference 
+**Use reference qualifier**: Advanced
 
 **Reference qual**: 
 ```
 javascript:"sys_idIN" + new x_snc_reusable_wid.ListViewHelper().getViewsForList(current.table)
 ```
   
-6. Click **Update**.
+6. Click the **Update** button.
 
 ## Clone Card list widget
 1. Using STUDIO click on the widget Card List Simple
