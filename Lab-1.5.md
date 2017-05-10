@@ -76,7 +76,10 @@ Display: **checked**
 
 **Use reference qualifier**: Advanced Reference 
 
-**qual**: ```javascript:"sys_idIN" + new x_snc_reusable_wid.ListViewHelper().getViewsForList(current.table)```
+**Reference qual**: 
+```
+javascript:"sys_idIN" + new x_snc_reusable_wid.ListViewHelper().getViewsForList(current.table)
+```
   
 6. Click **Update**.
 
