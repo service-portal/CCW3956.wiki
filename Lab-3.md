@@ -78,7 +78,7 @@ This lab is ultimately about componentizing and so we want to isolate the render
 ## Use ```<workspace-card>``` in the widget template
 
 1. Open the **Card List** widget from STUDIO.
-2. Set the HTML Template to:
+2. Set the **HTML Template** code block to:
 ```html
 <div>
   <div class="panel panel-default">
@@ -97,10 +97,9 @@ This lab is ultimately about componentizing and so we want to isolate the render
   </div>
 </div>
 ```
-3. Set the client script to:
+3. Set the **Client Script** code block to:
 ```javascript
 function() {
-	/* widget controller */
 	var c = this;
 	
 	if (!isConfigured()) {
