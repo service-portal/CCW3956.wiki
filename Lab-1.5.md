@@ -70,7 +70,7 @@ Column Name: **view**
 Reference: **UI View** (sys_ui_view)    
 Display: **checked**   
 
-3. Right click the header and select **Save**.
+3. Click on the hamburger menu and hit **Save**.
 4. Near the bottom of the form, under Related Links, click **Advanced view**   
 5. In the section Reference Specification. Set the following values:
 
