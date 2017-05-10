@@ -68,3 +68,12 @@ We are going to delete the widget instance from the page and add it again to see
 4. Find the **Card List** from the widgets list. Drag the widget to the left column.
 5. Now you will see a much better example of the card list before it’s even configured: 
 ![New card](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-01%20at%2011.59.40%20AM.png)
+
+6. Use the edit button (pencil) add the **widget options** again:
+
+**Title**: Active Incidents
+**Table**: Incident
+**View**: Mobile
+**Filter**: active=true
+**Display Field**: short description
+
