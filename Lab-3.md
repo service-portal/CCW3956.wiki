@@ -65,13 +65,12 @@ function() {
 Notice how the template is embedded right in the directive. Understand the pros and cons:   
 
 **Pros**: 
-* Keeps the template close to the directive code.
-* Allows you to pass in a different template as a scope parameter.
-* Can be reused without providing an angular template.
+* Allows you to create reusable components less widget-specific and share it between widgets.
+* Allows you to separate DOM manipulation from the Controller.
 
 **Cons**:
-* Template isn’t cached
-* Directive can get very large and an unmaintainable.     
+* Directives are available in the global scope, make sure that you provide a unique directive prefix.
+* Directives can get very large and an unmaintainable.     
 
 This lab is ultimately about componentizing and so we want to isolate the rendering of the card from the card list widget.
 
