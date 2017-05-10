@@ -58,13 +58,13 @@ if (!isConfigured()) {
 ```
 ## Try it out
 
-We are going to remove the widget instance from the page and add it again to see the changes.
+We are going to delete the widget instance from the page and add it again to see the changes.
 
 1. Open the designer in a new tab [instance]/$spd.do 
 2. Find the **Incident Workspace** page and click to edit. 
 ![Delete widget](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-01%20at%2011.39.57%20AM.png)
 
-3. Delete the Card List widget from the left column by clicking on the delete button when hovering over the widget. When it asks you to confirm, click **Yes**
-4. Drag a new instance of the Card List widget from the widget list to the left column again.
+3. **Delete** the **Card List** widget from the left column by clicking on the delete button when hovering over the widget. When it asks you to confirm, click **Yes**
+4. Find the **Card List** from the widgets list. Drag the widget to the left column.
 5. Now you will see a much better example of the card list before it’s even configured: 
 ![New card](https://github.com/service-portal/documentation/blob/master/assets/CCW3956/Screen%20Shot%202017-05-01%20at%2011.59.40%20AM.png)
