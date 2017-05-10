@@ -90,7 +90,7 @@ javascript:"sys_idIN" + new x_snc_reusable_wid.ListViewHelper().getViewsForList(
 4. Click **Submit**.
 
 ## Edit Card List widget in the platform
-The widget editor doesn’t currently offer a way to do this step. Open the new Card List widget using the platform by using the widget properties menu and selecting **Open in platform**.
+The widget editor doesn’t currently offer a way to do this step. Open the new Card List widget using the platform by using the widget hamburger menu and selecting **Open in platform**.
 
 1. Ensure the widget name is “Card List”   
 If not you must go to [instance]/sp_widget_list.do and select the **Card List** widget
