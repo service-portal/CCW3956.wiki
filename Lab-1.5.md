@@ -83,7 +83,7 @@ javascript:"sys_idIN" + new x_snc_reusable_wid.ListViewHelper().getViewsForList(
   
 6. Click the **Update** button.
 
-## Clone Card list widget
+## Clone: Card List Simple widget
 1. Using STUDIO click on the widget Card List Simple
 2. Open the widget properties menu and select **Clone** **“Card List Simple”**.
 3. Name the new widget: **Card List**
