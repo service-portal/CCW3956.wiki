@@ -216,12 +216,9 @@ function massageEncodedQuery(query) {
 		return (query) ? query.replace(/CONTAINS/g, "LIKE").replace(/DOES NOT CONTAIN/g, "NOT LIKE") : query;
 	}
 ```
-4. Your server script should look like this:
+4. Your **Server Script** code block should look like this:
 ```javascript
 (function() {
-	/* populate the 'data' object */
-	/* e.g., data.table = $sp.getValue('table'); */
-
 	if (options.table) {
 		data.filterModal = $sp.getWidget('widget-modal', {'embeddedWidgetId': 'sn-desktop-filter', 'embeddedWidgetOptions': { table: options.table, initialQuery: options.filter }});
 		data.cardFields = $sp.getListColumns(options.table, options.view_dv);
