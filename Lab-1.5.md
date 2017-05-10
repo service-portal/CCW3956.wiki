@@ -231,7 +231,7 @@ The primary difference with this widget is that when you drag it onto your page 
 
 4. Add the same [ 3 | 9 ] column layout to the default container.
 
-5. Drag the widget Card List to the left column.
+5. From the widget list, Drag and drop the **Card List** widget to the left column.
 
 6. Click on the edit icon and set the following instance options:   
    Title: **Active Incidents**   
